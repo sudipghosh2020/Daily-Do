@@ -134,14 +134,16 @@ export function LandingScene({ darkMode, burstTrigger = 0 }: LandingSceneProps) 
       clearcoat: 1.0,
     })
     const eyeGeo = new THREE.SphereGeometry(0.115, 24, 24)
+    const leftEyeBase = new THREE.Vector3(-0.28, 0.26, 0.98)
+    const rightEyeBase = new THREE.Vector3(0.18, 0.26, 1.02)
     const leftEye = new THREE.Mesh(eyeGeo, eyeMat)
     leftEye.scale.set(0.85, 1.45, 0.7)
-    leftEye.position.set(-0.28, 0.26, 0.98)
+    leftEye.position.copy(leftEyeBase)
     mascot.add(leftEye)
 
     const rightEye = new THREE.Mesh(eyeGeo, eyeMat)
     rightEye.scale.set(0.85, 1.45, 0.7)
-    rightEye.position.set(0.18, 0.26, 1.02)
+    rightEye.position.copy(rightEyeBase)
     mascot.add(rightEye)
 
     const footGeo = new THREE.CapsuleGeometry(0.15, 0.18, 10, 20)
@@ -275,13 +277,27 @@ export function LandingScene({ darkMode, burstTrigger = 0 }: LandingSceneProps) 
       const easeOut = 1 - Math.pow(1 - introProgress, 3)
 
       // Smooth pointer follow
-      pointer.x += (pointer.targetX - pointer.x) * 0.07
-      pointer.y += (pointer.targetY - pointer.y) * 0.07
+      pointer.x += (pointer.targetX - pointer.x) * 0.11
+      pointer.y += (pointer.targetY - pointer.y) * 0.11
 
       // Mascot bob & look toward cursor
       mascot.position.y = 0.14 + Math.sin(elapsed * 2.1) * 0.11
-      mascot.rotation.y = pointer.x * 0.36 + Math.sin(elapsed * 0.7) * 0.08
-      mascot.rotation.x = -pointer.y * 0.16
+      mascot.rotation.y = pointer.x * 0.42 + Math.sin(elapsed * 0.7) * 0.08
+      mascot.rotation.x = -pointer.y * 0.2
+
+      // Eyes track cursor for a subtle lively gaze
+      const eyeShiftX = pointer.x * 0.045
+      const eyeShiftY = pointer.y * 0.032
+      leftEye.position.set(
+        leftEyeBase.x + eyeShiftX,
+        leftEyeBase.y + eyeShiftY,
+        leftEyeBase.z
+      )
+      rightEye.position.set(
+        rightEyeBase.x + eyeShiftX,
+        rightEyeBase.y + eyeShiftY,
+        rightEyeBase.z
+      )
       leftFoot.position.y = -0.92 + Math.sin(elapsed * 2.1 + 0.6) * 0.05
       rightFoot.position.y = -0.94 + Math.sin(elapsed * 2.1 + 1.4) * 0.05
 
