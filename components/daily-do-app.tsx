@@ -11,6 +11,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion"
 import { CelestialThemeToggle } from "@/components/ui/celestial-theme-toggle"
 import { FlipTextHinge } from "@/components/ui/flip-text-hinge"
+import { LandingPage } from "@/components/landing-page"
 import { ProgressBand } from "@/components/progress-band"
 import { TaskComposer } from "@/components/task-composer"
 import { TaskToolbar } from "@/components/task-toolbar"
@@ -96,6 +97,7 @@ function isEditableTarget(el: EventTarget | null): boolean {
 }
 
 export function DailyDoApp() {
+  const [view, setView] = useState<"landing" | "board">("landing")
   const [todos, setTodos] = useState<Todo[]>([])
   const [hydrated, setHydrated] = useState(false)
   const [filter, setFilter] = useState<FilterMode>("all")
@@ -425,21 +427,59 @@ export function DailyDoApp() {
     []
   )
 
+  const handleQuickToggle = (id: string) => {
+    setTodos((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
+    )
+  }
+
   return (
-    <>
-      <div className="page">
-        <header className="topbar">
-          <div className="brand" aria-label="daily.do">
-            <span className="brand-mark" aria-hidden="true">
-              ✓
-            </span>
-            daily.do
-          </div>
-          <div className="topbar-right">
-            <span className="date-chip">{dateLabel}</span>
-            <CelestialThemeToggle />
-          </div>
-        </header>
+    <AnimatePresence mode="wait" initial={false}>
+      {view === "landing" ? (
+        <motion.div
+          key="landing-view"
+          className="w-full"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, scale: 0.985 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <LandingPage
+            todos={todos}
+            dateLabel={dateLabel}
+            onExplore={() => setView("board")}
+            onQuickAdd={(text) => handleAdd(text, "medium", null)}
+            onQuickToggle={handleQuickToggle}
+          />
+        </motion.div>
+      ) : (
+        <motion.div
+          key="board-view"
+          className="w-full flex justify-center"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 14 }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="page">
+            <header className="topbar">
+              <button
+                type="button"
+                className="brand brand-btn"
+                aria-label="Back to daily.do landing page"
+                title="Back to landing page"
+                onClick={() => setView("landing")}
+              >
+                <span className="brand-mark" aria-hidden="true">
+                  ✓
+                </span>
+                daily.do
+              </button>
+              <div className="topbar-right">
+                <span className="date-chip">{dateLabel}</span>
+                <CelestialThemeToggle />
+              </div>
+            </header>
 
         <section className="hero">
           <p className="kicker">
@@ -554,6 +594,8 @@ export function DailyDoApp() {
         actionLabel={toastState.actionLabel}
         onAction={applyUndo}
       />
-    </>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
