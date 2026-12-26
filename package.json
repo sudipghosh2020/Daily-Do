@@ -1,0 +1,38 @@
+{
+  "name": "daily-do",
+  "productName": "Daily Do",
+  "version": "1.0.0",
+  "description": "A playful, fully offline to-do list app.",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "electron:start": "next build && electron .",
+    "package": "next build && electron-packager . \"Daily Do\" --platform=win32 --arch=x64 --out=dist --overwrite --asar --icon=assets/icon.ico --app-copyright=\"Daily Do\" --ignore=\"^/(dist|build|\\.next|\\.git|app|components|lib|public)(/|$)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.8.2",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "styled-components": "^6.7.0",
+    "tailwind-merge": "^3.7.3"
+  }
+}
