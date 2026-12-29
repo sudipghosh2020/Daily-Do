@@ -3,7 +3,7 @@
 A playful, fully offline to-do list built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **shadcn/ui** structure, and **Electron**.
 
 ## Features
-
+- Very easy to use
 - Add, complete, and delete tasks
 - Priorities (Low / Medium / High) shown as colour-coded tags
 - Due dates with smart badges (overdue, due today, due tomorrow)
